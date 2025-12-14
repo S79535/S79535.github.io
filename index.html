@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -52,16 +53,17 @@
             background-color: var(--color-card-bg);
             border-radius: var(--border-radius);
             padding: 24px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
-            border: 1px solid #e5e7eb; /* Subtle border for definition */
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 4px 6px -1px rgba(0, 0, 0, 0.05); /* Added subtle inner shadow */
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-in-out; /* Increased transition time */
+            border: 1px solid #e5e7eb;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
         }
         
+        /* 3. Theme Tweak (Optional): Subtle hover effect */
         .bento-card:hover {
-            transform: translateY(-2px);
+            transform: scale(1.01); /* Subtle zoom effect */
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
         }
 
@@ -96,16 +98,21 @@
             color: var(--color-text-secondary);
             margin-bottom: 12px;
         }
+        /* 1. Functional Links: Updated Socials */
         .social-links a {
             color: var(--color-accent);
             text-decoration: none;
             font-weight: 600;
-            margin-right: 12px;
+            margin-right: 16px;
             font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        .social-links a:hover {
+            color: #0c3e7d; /* Slightly darker hover */
         }
         .tagline {
             display: inline-block;
-            background-color: #e6f0ff; /* Lighter blue background for the tag */
+            background-color: #e6f0ff;
             color: var(--color-accent);
             padding: 4px 10px;
             border-radius: 4px;
@@ -163,13 +170,12 @@
 
 
         /* * --- Media Query for Desktop (Fully Responsive) ---
-         * Apply grid layout for screens 768px and wider
+         * Grid layout for screens 768px and wider
          */
         @media (min-width: 768px) {
             .bento-grid {
-                /* Define a 3-column structure for desktop */
                 grid-template-columns: repeat(3, 1fr);
-                grid-template-rows: auto auto auto; /* Default rows */
+                grid-template-rows: auto auto auto auto; /* Added extra row to manage 7 cards + playlist */
             }
 
             /* Card 1 (Profile): Large box (2x2) */
@@ -178,34 +184,40 @@
                 grid-row: span 2;
             }
 
-            /* Card 2 (Location): Small box (1x1) */
+            /* Card 2 (Location): Small box (1x1) - Top Right */
             .card-2 {
-                /* Naturally fits 1x1 in the top-right corner */
+                grid-column: 3;
+                grid-row: 1;
             }
             
-            /* Card 3 (Tech Stack): Medium box (1x1) - positioned under Location */
+            /* Card 3 (Tech Stack): Medium box (1x1) - Middle Right */
             .card-3 {
-                /* Naturally fits 1x1 under the Location card */
                 grid-column: 3;
                 grid-row: 2;
             }
 
-            /* Card 4 (Case Study): Medium box (1x1) - positioned next to Profile */
-            .card-4 {
-                grid-column: 3;
-                grid-row: 3; /* Positioned under Card 3 */
-            }
-
-            /* Card 5 (Hobby): Small box (1x1) - positioned next to Profile */
+            /* Card 5 (Hobby): Small box (1x1) - Bottom Left */
             .card-5 {
                 grid-column: 1; 
                 grid-row: 3;
             }
 
-            /* Card 6 (Playlist): Wide box at the bottom (3x1) */
+            /* Card 7 (Reflection): NEW CARD (1x1) - Bottom Middle */
+            .card-7 {
+                grid-column: 2; 
+                grid-row: 3;
+            }
+
+            /* Card 4 (Case Study): Medium box (1x1) - Bottom Right */
+            .card-4 {
+                grid-column: 3;
+                grid-row: 3;
+            }
+
+            /* Card 6 (Playlist): Wide box at the very bottom (3x1) */
             .card-6 {
                 grid-column: span 3;
-                grid-row: 4; /* Ensures it's always at the bottom */
+                grid-row: 4;
             }
         }
 
@@ -232,19 +244,10 @@
         <div class="bento-card card-2 location-card">
             <span class="card-title">Location & Time</span>
             <p>UMT Campus, Kuala Nerus</p>
-            <div class="time" id="current-time">6:46 PM</div>
+            <div class="time" id="current-time">7:33 PM</div>
             <p class="muted">Terengganu, Malaysia</p>
         </div>
         
-        <div class="bento-card card-4">
-            <span class="card-title">Recent Lab Experiment</span>
-            <div class="card-content">
-                <p><strong>Title: Starch Gelatinization in Local Kuih</strong></p>
-                <p class="muted">Analyzing and optimizing the texture profiles of popular Malaysian Kuih, specifically focusing on the rheological changes in *Kuih Lapis* starch matrices.</p>
-                <p class="muted" style="margin-top: 10px;"></p>
-            </div>
-        </div>
-
         <div class="bento-card card-3">
             <span class="card-title">Key Subjects & Skills</span>
             <div class="card-content">
@@ -266,6 +269,22 @@
             </div>
         </div>
         
+        <div class="bento-card card-7">
+            <span class="card-title">Why Food Tech Matters in Malaysia</span>
+            <div class="card-content">
+                <p>Sustainable food security is crucial for our future. By optimizing local processing methods, we can reduce waste and improve nutrition.</p>
+                <p class="muted" style="margin-top: 10px;">A commitment to agricultural innovation.</p>
+            </div>
+        </div>
+
+        <div class="bento-card card-4">
+            <span class="card-title">Recent Lab Experiment</span>
+            <div class="card-content">
+                <p><strong>Title: Starch Gelatinization in Local Kuih</strong></p>
+                <p class="muted">Analyzing and optimizing the texture profiles of popular Malaysian Kuih, specifically focusing on the rheological changes in *Kuih Lapis* starch matrices.</p>
+            </div>
+        </div>
+        
         <div class="bento-card card-6 playlist-card">
             <span class="card-title">Focus Playlist</span>
             <p>Instrumental Study Beats: Low-Fidelity Music for Deep Work and Lab Reports.</p>
@@ -278,15 +297,14 @@
         // Simple JavaScript for dynamic time update 
         function updateTime() {
             const timeElement = document.getElementById('current-time');
+            // Get current time based on the local system time
             if (timeElement) {
                 const now = new Date();
                 timeElement.textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
             }
         }
         
-        // Initial call and set interval for updates
         updateTime(); 
-        // Note: The time in the prompt (6:46 PM) is reflected in the current time variable.
         setInterval(updateTime, 60000); 
     </script>
 
