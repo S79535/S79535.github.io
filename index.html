@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alya Binti Ahmad - Student Bento Grid Landing Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* * --- Technical Rules: CSS Reset & Font ---
+         */
+        :root {
+            /* Color Palette: Whites, Soft Greys, and a Deep Ocean Blue Accent */
+            --color-bg-light: #f9f9f9;       /* Main background */
+            --color-card-bg: #ffffff;        /* Card background */
+            --color-text-primary: #1e1e1e;   /* Dark text */
+            --color-text-secondary: #6b7280; /* Secondary/Muted text */
+            --color-accent: #0f4e9a;         /* Deep Ocean Blue (UMT Theme) */
+            --border-radius: 12px;
+            --spacing: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-bg-light);
+            color: var(--color-text-primary);
+            min-height: 100vh;
+            padding: var(--spacing);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* * --- Bento Grid Layout ---
+         */
+        .bento-grid {
+            width: 100%;
+            max-width: 1200px; /* Max desktop width */
+            display: grid;
+            gap: var(--spacing);
+            
+            /* Initial setup for mobile (stacked vertically) */
+            grid-template-columns: 1fr;
+        }
+
+        .bento-card {
+            background-color: var(--color-card-bg);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            border: 1px solid #e5e7eb; /* Subtle border for definition */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .bento-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--color-accent);
+        }
+
+        .card-content p {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: var(--color-text-primary);
+        }
+        
+        .card-content .muted {
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        /* Profile Card Specific Styling */
+        .profile-card h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .profile-card h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            margin-bottom: 12px;
+        }
+        .social-links a {
+            color: var(--color-accent);
+            text-decoration: none;
+            font-weight: 600;
+            margin-right: 12px;
+            font-size: 0.95rem;
+        }
+        .tagline {
+            display: inline-block;
+            background-color: #e6f0ff; /* Lighter blue background for the tag */
+            color: var(--color-accent);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* Location Card Specific Styling */
+        .location-card {
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .location-card .time {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            margin-top: 8px;
+        }
+        
+        /* Tech Stack Styling (Simple list) */
+        .tech-stack-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .tech-stack-list li {
+            background-color: #f3f4f6;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+        
+        /* Playlist Card (Simulation of a wide element) */
+        .playlist-card {
+            flex-direction: row;
+            align-items: center;
+            padding: 20px 24px;
+            background-color: var(--color-accent);
+            color: var(--color-card-bg);
+        }
+        .playlist-card .card-title {
+            color: var(--color-card-bg);
+            margin-bottom: 0;
+            margin-right: 20px;
+        }
+        .playlist-card p {
+             color: var(--color-card-bg);
+        }
+
+
+        /* * --- Media Query for Desktop (Fully Responsive) ---
+         * Apply grid layout for screens 768px and wider
+         */
+        @media (min-width: 768px) {
+            .bento-grid {
+                /* Define a 3-column structure for desktop */
+                grid-template-columns: repeat(3, 1fr);
+                grid-template-rows: auto auto auto; /* Default rows */
+            }
+
+            /* Card 1 (Profile): Large box (2x2) */
+            .card-1 {
+                grid-column: span 2;
+                grid-row: span 2;
+            }
+
+            /* Card 2 (Location): Small box (1x1) */
+            .card-2 {
+                /* Naturally fits 1x1 in the top-right corner */
+            }
+            
+            /* Card 3 (Tech Stack): Medium box (1x1) - positioned under Location */
+            .card-3 {
+                /* Naturally fits 1x1 under the Location card */
+                grid-column: 3;
+                grid-row: 2;
+            }
+
+            /* Card 4 (Case Study): Medium box (1x1) - positioned next to Profile */
+            .card-4 {
+                grid-column: 3;
+                grid-row: 3; /* Positioned under Card 3 */
+            }
+
+            /* Card 5 (Hobby): Small box (1x1) - positioned next to Profile */
+            .card-5 {
+                grid-column: 1; 
+                grid-row: 3;
+            }
+
+            /* Card 6 (Playlist): Wide box at the bottom (3x1) */
+            .card-6 {
+                grid-column: span 3;
+                grid-row: 4; /* Ensures it's always at the bottom */
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="bento-grid">
+
+        <div class="bento-card card-1 profile-card">
+            <div class="card-content">
+                <h1 id="name">ALYA BINTI AHMAD</h1>
+                <h2>Food Science | Year 1</h2>
+                <p>University: Universiti Malaysia Terengganu (UMT)</p>
+                <span class="tagline">Innovating food safety.</span>
+            </div>
+            <div class="social-links">
+                <a href="#" target="_blank">LinkedIn</a>
+                <a href="#" target="_blank">GitHub</a>
+                <a href="#" target="_blank">UMT Portal</a>
+            </div>
+        </div>
+
+        <div class="bento-card card-2 location-card">
+            <span class="card-title">Location & Time</span>
+            <p>UMT Campus, Kuala Nerus</p>
+            <div class="time" id="current-time">6:46 PM</div>
+            <p class="muted">Terengganu, Malaysia</p>
+        </div>
+        
+        <div class="bento-card card-4">
+            <span class="card-title">Recent Lab Experiment</span>
+            <div class="card-content">
+                <p><strong>Title: Starch Gelatinization in Local Kuih</strong></p>
+                <p class="muted">Analyzing and optimizing the texture profiles of popular Malaysian Kuih, specifically focusing on the rheological changes in *Kuih Lapis* starch matrices.</p>
+                <p class="muted" style="margin-top: 10px;"></p>
+            </div>
+        </div>
+
+        <div class="bento-card card-3">
+            <span class="card-title">Key Subjects & Skills</span>
+            <div class="card-content">
+                <ul class="tech-stack-list">
+                    <li>Food Chemistry</li>
+                    <li>Microbiology</li>
+                    <li>Excel</li>
+                    <li>Lab Analysis</li>
+                    <li>Food Processing</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="bento-card card-5">
+            <span class="card-title">Campus Activity</span>
+            <div class="card-content">
+                <p><strong>Evening Walks at Pantai UMT</strong></p>
+                <p class="muted">Focusing on physical and mental well-being, taking advantage of the campus proximity to the beach.</p>
+            </div>
+        </div>
+        
+        <div class="bento-card card-6 playlist-card">
+            <span class="card-title">Focus Playlist</span>
+            <p>Instrumental Study Beats: Low-Fidelity Music for Deep Work and Lab Reports.</p>
+            <p class="muted" style="margin-left: auto;">[Music Player Placeholder]</p>
+        </div>
+        
+    </div>
+    
+    <script>
+        // Simple JavaScript for dynamic time update 
+        function updateTime() {
+            const timeElement = document.getElementById('current-time');
+            if (timeElement) {
+                const now = new Date();
+                timeElement.textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+            }
+        }
+        
+        // Initial call and set interval for updates
+        updateTime(); 
+        // Note: The time in the prompt (6:46 PM) is reflected in the current time variable.
+        setInterval(updateTime, 60000); 
+    </script>
+
+</body>
+</html>
