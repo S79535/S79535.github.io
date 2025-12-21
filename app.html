@@ -3,318 +3,331 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lab Timer & Checklist | Scientific Precision</title>
+    <title>Alya Binti Ahmad - Student Bento Grid Landing Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
+        /* * --- Technical Rules: CSS Reset & Font ---
+         */
         :root {
-            --bg-color: #e3f2fd; /* Scientific Blue */
-            --card-bg: #ffffff;
-            --primary-text: #2c3e50;
-            --accent-blue: #2196f3;
-            --btn-start: #4caf50;
-            --btn-reset: #f44336;
-            --font-main: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            /* Color Palette: Whites, Soft Greys, and a Deep Ocean Blue Accent */
+            --color-bg-light: #f9f9f9;       /* Main background */
+            --color-card-bg: #ffffff;        /* Card background */
+            --color-text-primary: #1e1e1e;   /* Dark text */
+            --color-text-secondary: #6b7280; /* Secondary/Muted text */
+            --color-accent: #0f4e9a;         /* Deep Ocean Blue (UMT Theme) */
+            --border-radius: 12px;
+            --spacing: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-            margin: 0;
-            padding: 20px 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-bg-light);
+            color: var(--color-text-primary);
+            min-height: 100vh;
+            padding: var(--spacing);
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
-            background-color: var(--bg-color);
-            font-family: var(--font-main);
-            color: var(--primary-text);
         }
 
-        .container {
-            text-align: center;
-            background: var(--card-bg);
-            padding: 2.5rem;
-            border-radius: 12px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-            width: 380px;
-            border-top: 8px solid var(--accent-blue);
+        /* * --- Bento Grid Layout ---
+         */
+        .bento-grid {
+            width: 100%;
+            max-width: 1200px; /* Max desktop width */
+            display: grid;
+            gap: var(--spacing);
+            
+            /* Initial setup for mobile (stacked vertically) */
+            grid-template-columns: 1fr;
         }
 
-        /* Lab Icon Display */
-        #lab-display {
-            font-size: 6rem;
-            margin-bottom: 0.5rem;
-            transition: transform 0.3s ease;
-        }
-
-        .analyzing {
-            animation: microscope-shake 1.5s infinite linear;
-        }
-
-        @keyframes microscope-shake {
-            0% { transform: translate(0, 0) rotate(0deg); }
-            25% { transform: translate(2px, -2px) rotate(1deg); }
-            50% { transform: translate(-2px, 0) rotate(-1deg); }
-            75% { transform: translate(2px, 2px) rotate(0deg); }
-            100% { transform: translate(0, 0) rotate(0deg); }
-        }
-
-        /* Timer Styles */
-        #timer-display {
-            font-size: 3.5rem;
-            font-weight: 300;
-            margin: 0.5rem 0;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .status-text {
-            font-weight: 600;
-            letter-spacing: 1px;
-            margin-bottom: 1.5rem;
-            text-transform: uppercase;
-            font-size: 0.8rem;
-            color: #7f8c8d;
-        }
-
-        /* Controls */
-        .controls {
+        .bento-card {
+            background-color: var(--color-card-bg);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 4px 6px -1px rgba(0, 0, 0, 0.05); /* Added subtle inner shadow */
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-in-out; /* Increased transition time */
+            border: 1px solid #e5e7eb;
             display: flex;
-            gap: 10px;
-            justify-content: center;
-            margin-bottom: 2rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 1px solid #eee;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        /* 3. Theme Tweak (Optional): Subtle hover effect */
+        .bento-card:hover {
+            transform: scale(1.01); /* Subtle zoom effect */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
         }
 
-        button {
-            border: 1px solid rgba(0,0,0,0.1);
-            padding: 8px 16px;
-            border-radius: 6px;
+        .card-title {
+            font-size: 1.25rem;
             font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            font-size: 0.85rem;
-            text-transform: uppercase;
+            margin-bottom: 8px;
+            color: var(--color-accent);
         }
 
-        button:hover { filter: brightness(0.9); }
-
-        #start-btn { background-color: var(--btn-start); color: white; }
-        #pause-btn { background-color: #eee; color: #333; }
-        #reset-btn { background-color: var(--btn-reset); color: white; }
-        button:disabled { opacity: 0.3; cursor: not-allowed; }
-
-        /* Checklist Styles */
-        .checklist-section {
-            text-align: left;
+        .card-content p {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: var(--color-text-primary);
         }
-
-        .checklist-title {
+        
+        .card-content .muted {
+            color: var(--color-text-secondary);
             font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        /* Profile Card Specific Styling */
+        .profile-card h1 {
+            font-size: 2.5rem;
             font-weight: 700;
-            color: var(--accent-blue);
-            margin-bottom: 10px;
-            text-transform: uppercase;
+            margin-bottom: 4px;
         }
-
-        .input-group {
-            display: flex;
-            gap: 5px;
-            margin-bottom: 15px;
+        .profile-card h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            margin-bottom: 12px;
         }
-
-        input[type="text"] {
-            flex-grow: 1;
-            padding: 8px;
-            border: 1px solid #ddd;
+        /* 1. Functional Links: Updated Socials */
+        .social-links a {
+            color: var(--color-accent);
+            text-decoration: none;
+            font-weight: 600;
+            margin-right: 16px;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        .social-links a:hover {
+            color: #0c3e7d; /* Slightly darker hover */
+        }
+        .tagline {
+            display: inline-block;
+            background-color: #e6f0ff;
+            color: var(--color-accent);
+            padding: 4px 10px;
             border-radius: 4px;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 10px;
         }
 
-        .add-btn { background-color: var(--accent-blue); color: white; border: none; }
-        .clear-btn { background-color: transparent; color: #7f8c8d; border: 1px solid #ddd; font-size: 0.7rem; padding: 4px 8px; margin-top: 10px; width: 100%; }
-
-        ul {
+        /* Location Card Specific Styling */
+        .location-card {
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .location-card .time {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            margin-top: 8px;
+        }
+        
+        /* Tech Stack Styling (Simple list) */
+        .tech-stack-list {
             list-style: none;
             padding: 0;
-            max-height: 150px;
-            overflow-y: auto;
-        }
-
-        li {
-            padding: 8px 10px;
-            border-bottom: 1px solid #f9f9f9;
-            cursor: pointer;
-            font-size: 0.95rem;
             display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .tech-stack-list li {
+            background-color: #f3f4f6;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+        
+        /* Playlist Card (Simulation of a wide element) */
+        .playlist-card {
+            flex-direction: row;
             align-items: center;
-            transition: background 0.2s;
+            padding: 20px 24px;
+            background-color: var(--color-accent);
+            color: var(--color-card-bg);
+        }
+        .playlist-card .card-title {
+            color: var(--color-card-bg);
+            margin-bottom: 0;
+            margin-right: 20px;
+        }
+        .playlist-card p {
+             color: var(--color-card-bg);
         }
 
-        li:hover { background-color: #f0f7ff; }
-        li.completed {
-            text-decoration: line-through;
-            color: #bdc3c7;
+        /* Lab Timer Button Styling */
+        .btn-lab {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: var(--color-accent);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-align: center;
+            transition: background-color 0.3s ease, transform 0.2s ease;
         }
 
-        li::before {
-            content: '🔬';
-            margin-right: 10px;
-            font-size: 0.8rem;
+        .btn-lab:hover {
+            background-color: #0c3e7d;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(15, 78, 154, 0.3);
         }
+
+
+        /* * --- Media Query for Desktop (Fully Responsive) ---
+         * Grid layout for screens 768px and wider
+         */
+        @media (min-width: 768px) {
+            .bento-grid {
+                grid-template-columns: repeat(3, 1fr);
+                grid-template-rows: auto auto auto auto; /* Added extra row to manage 7 cards + playlist */
+            }
+
+            /* Card 1 (Profile): Large box (2x2) */
+            .card-1 {
+                grid-column: span 2;
+                grid-row: span 2;
+            }
+
+            /* Card 2 (Location): Small box (1x1) - Top Right */
+            .card-2 {
+                grid-column: 3;
+                grid-row: 1;
+            }
+            
+            /* Card 3 (Tech Stack): Medium box (1x1) - Middle Right */
+            .card-3 {
+                grid-column: 3;
+                grid-row: 2;
+            }
+
+            /* Card 5 (Hobby): Small box (1x1) - Bottom Left */
+            .card-5 {
+                grid-column: 1; 
+                grid-row: 3;
+            }
+
+            /* Card 7 (Reflection): NEW CARD (1x1) - Bottom Middle */
+            .card-7 {
+                grid-column: 2; 
+                grid-row: 3;
+            }
+
+            /* Card 4 (Case Study): Medium box (1x1) - Bottom Right */
+            .card-4 {
+                grid-column: 3;
+                grid-row: 3;
+            }
+
+            /* Card 6 (Playlist): Wide box at the very bottom (3x1) */
+            .card-6 {
+                grid-column: span 3;
+                grid-row: 4;
+            }
+        }
+
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <div id="lab-display">🧪</div>
-        <div class="status-text" id="status-label">Ready for Analysis</div>
-        
-        <div id="timer-display">15:00</div>
+    <div class="bento-grid">
 
-        <div class="controls">
-            <button id="start-btn">Start</button>
-            <button id="pause-btn" disabled>Pause</button>
-            <button id="reset-btn">Reset</button>
-        </div>
-
-        <div class="checklist-section">
-            <div class="checklist-title">Lab Checklist</div>
-            <div class="input-group">
-                <input type="text" id="task-input" placeholder="New protocol step...">
-                <button class="add-btn" id="add-task">Add</button>
+        <div class="bento-card card-1 profile-card">
+            <div class="card-content">
+                <h1 id="name">ALYA BINTI AHMAD</h1>
+                <h2>Food Science | Year 1</h2>
+                <p>University: Universiti Malaysia Terengganu (UMT)</p>
+                <span class="tagline">Innovating food safety.</span>
             </div>
-            <ul id="task-list"></ul>
-            <button class="clear-btn" id="clear-tasks">Clear All Steps</button>
+            <div class="social-links">
+                <a href="#" target="_blank">LinkedIn</a>
+                <a href="#" target="_blank">GitHub</a>
+                <a href="#" target="_blank">UMT Portal</a>
+            </div>
         </div>
-    </div>
 
-    <audio id="alarm-sound" src="https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg"></audio>
-
-    <script>
-        // --- Timer Logic ---
-        const DEFAULT_TIME = 15 * 60; 
-        let timeLeft = DEFAULT_TIME;
-        let timerId = null;
+        <div class="bento-card card-2 location-card">
+            <span class="card-title">Location & Time</span>
+            <p>UMT Campus, Kuala Nerus</p>
+            <div class="time" id="current-time">7:33 PM</div>
+            <p class="muted">Terengganu, Malaysia</p>
+        </div>
         
-        const labIcons = { ready: '🧪', analyzing: '🔬', complete: '✅' };
+        <div class="bento-card card-3">
+            <span class="card-title">Key Subjects & Skills</span>
+            <div class="card-content">
+                <ul class="tech-stack-list">
+                    <li>Food Chemistry</li>
+                    <li>Microbiology</li>
+                    <li>Excel</li>
+                    <li>Lab Analysis</li>
+                    <li>Food Processing</li>
+                </ul>
+            </div>
+        </div>
 
-        const timerDisplay = document.getElementById('timer-display');
-        const labDisplay = document.getElementById('lab-display');
-        const statusLabel = document.getElementById('status-label');
-        const startBtn = document.getElementById('start-btn');
-        const pauseBtn = document.getElementById('pause-btn');
-        const resetBtn = document.getElementById('reset-btn');
-        const alarm = document.getElementById('alarm-sound');
+        <div class="bento-card card-5">
+            <span class="card-title">Campus Activity</span>
+            <div class="card-content">
+                <p><strong>Evening Walks at Pantai UMT</strong></p>
+                <p class="muted">Focusing on physical and mental well-being, taking advantage of the campus proximity to the beach.</p>
+            </div>
+        </div>
+        
+        <div class="bento-card card-7">
+            <span class="card-title">Why Food Tech Matters in Malaysia</span>
+            <div class="card-content">
+                <p>Sustainable food security is crucial for our future. By optimizing local processing methods, we can reduce waste and improve nutrition.</p>
+                <p class="muted" style="margin-top: 10px;">A commitment to agricultural innovation.</p>
+            </div>
+        </div>
 
-        function updateDisplay() {
-            const minutes = Math.floor(timeLeft / 60);
-            const seconds = timeLeft % 60;
-            timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-        }
-
-        function setLabState(state) {
-            if (state === 'running') {
-                labDisplay.textContent = labIcons.analyzing;
-                labDisplay.classList.add('analyzing');
-                statusLabel.textContent = "Analysis in Progress...";
-                startBtn.disabled = true;
-                pauseBtn.disabled = false;
-            } else if (state === 'paused') {
-                labDisplay.classList.remove('analyzing');
-                statusLabel.textContent = "Analysis Paused";
-                startBtn.disabled = false;
-                pauseBtn.disabled = true;
-            } else if (state === 'finished') {
-                labDisplay.textContent = labIcons.complete;
-                labDisplay.classList.remove('analyzing');
-                statusLabel.textContent = "Process Complete";
-                startBtn.disabled = true;
-                pauseBtn.disabled = true;
-                alarm.play();
-            } else {
-                labDisplay.textContent = labIcons.ready;
-                labDisplay.classList.remove('analyzing');
-                statusLabel.textContent = "Ready for Analysis";
-                startBtn.disabled = false;
-                pauseBtn.disabled = true;
+        <div class="bento-card card-4">
+            <div class="card-content">
+                <span class="card-title">Recent Lab Experiment</span>
+                <p><strong>Title: Starch Gelatinization in Local Kuih</strong></p>
+                <p class="muted">Analyzing and optimizing the texture profiles of popular Malaysian Kuih, specifically focusing on the rheological changes in *Kuih Lapis* starch matrices.</p>
+                <a href="file:///C:/Users/Admin/Desktop/my-timer-app/app.html" class="btn-lab">Try My Lab Timer App</a>
+            </div>
+        </div>
+        
+        <div class="bento-card card-6 playlist-card">
+            <span class="card-title">Focus Playlist</span>
+            <p>Instrumental Study Beats: Low-Fidelity Music for Deep Work and Lab Reports.</p>
+            <p class="muted" style="margin-left: auto;">[Music Player Placeholder]</p>
+        </div>
+        
+    </div>
+    
+    <script>
+        // Simple JavaScript for dynamic time update 
+        function updateTime() {
+            const timeElement = document.getElementById('current-time');
+            // Get current time based on the local system time
+            if (timeElement) {
+                const now = new Date();
+                timeElement.textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
             }
         }
-
-        function startTimer() {
-            if (timerId !== null) return;
-            setLabState('running');
-            timerId = setInterval(() => {
-                timeLeft--;
-                updateDisplay();
-                if (timeLeft <= 0) {
-                    clearInterval(timerId);
-                    timerId = null;
-                    setLabState('finished');
-                }
-            }, 1000);
-        }
-
-        function pauseTimer() {
-            clearInterval(timerId);
-            timerId = null;
-            setLabState('paused');
-        }
-
-        function resetTimer() {
-            clearInterval(timerId);
-            timerId = null;
-            timeLeft = DEFAULT_TIME;
-            updateDisplay();
-            setLabState('default');
-        }
-
-        // --- Checklist Logic ---
-        const taskInput = document.getElementById('task-input');
-        const addTaskBtn = document.getElementById('add-task');
-        const taskList = document.getElementById('task-list');
-        const clearTasksBtn = document.getElementById('clear-tasks');
-
-        let tasks = JSON.parse(localStorage.getItem('labTasks')) || [];
-
-        function saveAndRender() {
-            localStorage.setItem('labTasks', JSON.stringify(tasks));
-            renderTasks();
-        }
-
-        function renderTasks() {
-            taskList.innerHTML = '';
-            tasks.forEach((task, index) => {
-                const li = document.createElement('li');
-                li.textContent = task.text;
-                if (task.completed) li.classList.add('completed');
-                li.onclick = () => {
-                    tasks[index].completed = !tasks[index].completed;
-                    saveAndRender();
-                };
-                taskList.appendChild(li);
-            });
-        }
-
-        addTaskBtn.onclick = () => {
-            if (taskInput.value.trim() === '') return;
-            tasks.push({ text: taskInput.value, completed: false });
-            taskInput.value = '';
-            saveAndRender();
-        };
-
-        taskInput.onkeypress = (e) => { if (e.key === 'Enter') addTaskBtn.onclick(); };
-
-        clearTasksBtn.onclick = () => {
-            if (confirm('Clear all lab steps?')) {
-                tasks = [];
-                saveAndRender();
-            }
-        };
-
-        // --- Init ---
-        startBtn.addEventListener('click', startTimer);
-        pauseBtn.addEventListener('click', pauseTimer);
-        resetBtn.addEventListener('click', resetTimer);
-        updateDisplay();
-        renderTasks();
+        
+        updateTime(); 
+        setInterval(updateTime, 60000); 
     </script>
+
 </body>
 </html>
